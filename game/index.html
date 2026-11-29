@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toppleworks — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="toolbar">
+    <div class="brand">
+      <div class="brand-name">TOPPLE<span>WORKS</span></div>
+      <div class="brand-sub">physics sandbox</div>
+    </div>
+
+    <div class="tool-group">
+      <div class="group-label">Spawn</div>
+      <button class="tool" data-tool="box">▣ Box</button>
+      <button class="tool" data-tool="ball">● Ball</button>
+      <button class="tool" data-tool="plank">▬ Plank</button>
+      <button class="tool" data-tool="poly">⬟ Polygon</button>
+      <button class="tool" data-tool="bomb">✸ Bomb</button>
+    </div>
+
+    <div class="tool-group">
+      <div class="group-label">Tools</div>
+      <button class="tool active" data-tool="drag">✥ Drag &amp; throw</button>
+      <button class="tool" data-tool="rope">∿ Rope</button>
+      <button class="tool" data-tool="blast">💥 Blast</button>
+      <button class="tool" data-tool="erase">⌫ Erase</button>
+    </div>
+
+    <div class="tool-group">
+      <div class="group-label">Material</div>
+      <div id="materials"></div>
+    </div>
+
+    <div class="tool-group">
+      <div class="group-label">Part size</div>
+      <input id="sizeRange" type="range" min="22" max="72" value="38">
+      <div class="slider-val"><span id="sizeVal">38</span> px · R rotates</div>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <header id="topbar">
+      <div class="bar-group">
+        <span class="bar-label">Gravity</span>
+        <button class="chip grav active" data-grav="down">↓ Down</button>
+        <button class="chip grav" data-grav="left">← Left</button>
+        <button class="chip grav" data-grav="up">↑ Up</button>
+        <button class="chip grav" data-grav="right">→ Right</button>
+        <button class="chip grav" data-grav="zero">Ø Float</button>
+        <input id="gravRange" type="range" min="0" max="2600" value="1500" title="Gravity strength">
+      </div>
+      <div class="bar-group">
+        <button class="chip" id="pauseBtn">⏸ Pause</button>
+        <button class="chip" id="stepBtn">⏭ Step</button>
+        <button class="chip danger" id="clearBtn">🧹 Clear</button>
+      </div>
+      <div class="bar-group hud">
+        <span>Parts <b id="partsVal">0</b></span>
+        <span>Toppled <b id="toppledVal">0</b></span>
+        <span id="goalMsg">Goal: topple 25 parts!</span>
+      </div>
+    </header>
+
+    <nav id="scenebar">
+      <span class="bar-label">Build:</span>
+      <button class="chip scene" data-scene="castle">🏰 Castle</button>
+      <button class="chip scene" data-scene="pyramid">🔺 Pyramid</button>
+      <button class="chip scene" data-scene="bridge">🌉 Rope bridge</button>
+      <button class="chip scene" data-scene="dominoes">🁢 Dominoes</button>
+      <button class="chip scene" data-scene="car">🚗 Car &amp; ramp</button>
+      <button class="chip scene" data-scene="catapult">🎯 Catapult</button>
+      <button class="chip scene" data-scene="rain">🌧 Part rain</button>
+      <span class="drive-hint">A / D drive the car · Space pauses</span>
+    </nav>
+
+    <canvas id="game"></canvas>
+    <div id="goalBanner" class="hidden">🏆 YARD MASTER! 25 parts toppled!</div>
+    <footer id="hintbar"><span id="hintText">Drag any part to throw it. Pick a spawn tool and click the yard to drop parts in.</span></footer>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
